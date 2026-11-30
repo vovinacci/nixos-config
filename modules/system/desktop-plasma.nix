@@ -1,8 +1,8 @@
 { lib, ... }:
-# KDE Plasma 6 on Wayland, logged in through SDDM. The plasma6 module already
-# enables power-profiles-daemon, upower (with powerManagement), fwupd, the KDE
-# portal and KWallet's PAM integration, and makes "plasma" the default
-# session; none of that is repeated here. Plasma's own settings (shortcuts,
+# KDE Plasma 6 on Wayland, logged in through tuigreet (greeter-tui.nix). The
+# plasma6 module already enables power-profiles-daemon, upower (with
+# powerManagement), fwupd, the KDE portal and KWallet's PAM integration; none
+# of that is repeated here. Plasma's own settings (shortcuts,
 # KRunner, window rules, Baloo indexing) live in the user's dotfiles.
 #
 # One Secret Service for every session: gnome-keyring (desktop-common.nix),
@@ -29,11 +29,4 @@
   # new core dump that starts another launcher - seen as a loop of failed
   # drkonqi-coredump-launcher units in the VM. Crashes stay in coredumpctl.
   systemd.services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [ ];
-
-  services.displayManager.sddm = {
-    enable = true;
-    # SDDM's greeter runs as a Wayland client of kwin instead of on an X server,
-    # so no X server is installed for the login screen alone.
-    wayland.enable = true;
-  };
 }

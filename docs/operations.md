@@ -185,8 +185,8 @@ nh os build-vm -H padawan
 ./result/bin/run-padawan-vm
 ```
 
-SDDM offers the Plasma, labwc and LXQt sessions. The TPM, YubiKey, battery and
-suspend cannot be tested this way.
+tuigreet offers the Plasma, labwc and LXQt sessions (F3). The TPM, YubiKey,
+battery and suspend cannot be tested this way.
 
 ---
 

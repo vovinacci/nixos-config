@@ -1,9 +1,10 @@
-# The laptop desktop: Plasma 6 as the default session behind SDDM, with labwc
+# The laptop desktop: Plasma 6 as the default session behind tuigreet, with labwc
 # and LXQt on labwc as alternative sessions for comparison, plus battery and
 # power management. Combine with workstation.nix.
 {
   imports = [
     ../modules/system/power.nix
+    ../modules/system/greeter-tui.nix
     ../modules/system/desktop-plasma.nix
     ../modules/system/desktop-wlroots.nix
     ../modules/system/desktop-labwc.nix

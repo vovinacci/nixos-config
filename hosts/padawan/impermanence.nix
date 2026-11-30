@@ -14,10 +14,10 @@
       "/var/lib/power-profiles-daemon"
       # Battery charge history behind the panel's battery graphs.
       "/var/lib/upower"
-      # SDDM's last user and session, so the login screen preselects them.
-      "/var/lib/sddm"
-      # Account pictures shown by SDDM and Plasma (accounts-daemon, enabled by
-      # plasma6).
+      # tuigreet's last user and session, so the login screen preselects them.
+      # Written by the greeter, which runs as user greeter.
+      { directory = "/var/cache/tuigreet"; user = "greeter"; group = "greeter"; mode = "0755"; }
+      # Account pictures shown by Plasma (accounts-daemon, enabled by plasma6).
       "/var/lib/AccountsService"
       # Screen brightness, restored at boot by systemd-backlight.
       "/var/lib/systemd/backlight"
