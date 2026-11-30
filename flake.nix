@@ -85,6 +85,12 @@
         username = "vovin";
         profiles = [ ./profiles/workstation.nix ./profiles/sway.nix ];
       };
+
+      padawan = mkSystem {
+        hostname = "padawan";
+        username = "vovin";
+        profiles = [ ./profiles/workstation.nix ./profiles/laptop.nix ];
+      };
     };
   };
 }

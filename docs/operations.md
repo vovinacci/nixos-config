@@ -174,6 +174,20 @@ host. Useful for verifying module syntax, service startup, and basic behaviour.
 - Display uses the Sway Wayland compositor; requires a Wayland-capable display on the
   host (or set `DISPLAY`/`WAYLAND_DISPLAY` appropriately).
 
+### Another Host's VM
+
+A host can be tried as a VM on darkhero before it is installed. padawan's
+VM-only overrides are in `hosts/padawan/vm.nix` (no LUKS, GL display, fixed
+login password `vm`):
+
+```shell
+nh os build-vm -H padawan
+./result/bin/run-padawan-vm
+```
+
+SDDM offers the Plasma, labwc and LXQt sessions. The TPM, YubiKey, battery and
+suspend cannot be tested this way.
+
 ---
 
 ## Garbage Collection

@@ -1,11 +1,11 @@
 # Agent Instructions
 
 Flake-based NixOS fleet configuration. `flake.nix` declares hosts through the
-`mkSystem` helper; today exactly one is defined, `darkhero`, but the layout is
-multi-host by design. Treat `flake.nix`, `profiles/`, and `modules/` as shared
-fleet infrastructure, not as darkhero's private configuration - anything that
-only makes sense on this machine belongs in `hosts/darkhero/`. The concrete
-`darkhero` references below are the current host, not the only possible one.
+`mkSystem` helper; two are defined: `darkhero` (desktop, sway) and `padawan`
+(laptop, Plasma). Treat `flake.nix`, `profiles/`, and `modules/` as shared
+fleet infrastructure, not as one host's private configuration - anything that
+only makes sense on one machine belongs in `hosts/<name>/`. The concrete
+`darkhero` references below are examples; the same applies to `padawan`.
 
 This file covers only what is **different for an automated agent**. The repo's
 conventions are documented once, for humans and agents alike, and are not
