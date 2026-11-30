@@ -1,7 +1,7 @@
 { config, username, ... }: {
   imports = [
     ../modules/system/audio.nix
-    ../modules/system/desktop.nix
+    ../modules/system/desktop-common.nix
     ../modules/system/docker.nix
     ../modules/system/gaming.nix
     ../modules/system/gpu.nix
@@ -14,7 +14,6 @@
     ../modules/system/dev.nix
     ../modules/system/apps.nix
     ../modules/system/media.nix
-    ../modules/system/sway-scripts.nix
   ];
 
   sops.secrets.user_password_hash = {

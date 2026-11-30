@@ -102,7 +102,7 @@ nixosConfigurations = {
   newhostname = mkSystem {
     hostname = "newhostname";
     username = "vovin";
-    profiles = [ ./profiles/workstation.nix ];
+    profiles = [ ./profiles/workstation.nix ./profiles/sway.nix ];
   };
 };
 ```

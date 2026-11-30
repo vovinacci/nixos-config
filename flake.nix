@@ -83,7 +83,7 @@
       darkhero = mkSystem {
         hostname = "darkhero";
         username = "vovin";
-        profiles = [ ./profiles/workstation.nix ];
+        profiles = [ ./profiles/workstation.nix ./profiles/sway.nix ];
       };
     };
   };
