@@ -23,8 +23,9 @@
   # used. Orca is the screen reader; brltty comes with it.
   programs.kde-pim.enable = false;
 
-  # Default applications not used here (~345 MiB). Only packages from the
-  # plasma6 module's optional list can be excluded; others are ignored.
+  # Default applications not used here (~355 MiB). Only packages from the
+  # plasma6 module's optional list can be excluded; others, such as
+  # plasma-browser-integration, are ignored.
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     # Extra wallpapers (~217 MiB); the default one ships with plasma-workspace.
     plasma-workspace-wallpapers
@@ -40,8 +41,6 @@
     krdp
     # Version-control and cloud overlays in Dolphin.
     dolphin-plugins
-    # Needs a browser extension to do anything.
-    plasma-browser-integration
   ];
   services.orca.enable = false;
 
