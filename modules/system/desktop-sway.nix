@@ -26,22 +26,17 @@
     max_fps = 60;
   };
 
-  services.greetd = {
-    enable = true;
-    # Gives tuigreet the TTY to itself, so kernel and service messages (the
-    # host raises consoleLogLevel) do not draw over the greeter.
-    useTextGreeter = true;
-    settings.default_session.command =
-      "${pkgs.tuigreet}/bin/tuigreet --time --cmd sway";
-  };
-
   environment.systemPackages = with pkgs; [
     autotiling
     swayr
   ];
 
-  environment.sessionVariables = {
-    _JAVA_AWT_WM_NONREPARENTING = "1";
-    QT_QPA_PLATFORMTHEME        = "gtk3";
-  };
+  # Exported by the sway wrapper only. environment.sessionVariables would reach
+  # every session through PAM, and QT_QPA_PLATFORMTHEME=gtk3 breaks Qt theming
+  # in Plasma. Services started by systemd or D-Bus see these only if the sway
+  # config passes them to dbus-update-activation-environment.
+  programs.sway.extraSessionCommands = ''
+    export _JAVA_AWT_WM_NONREPARENTING=1
+    export QT_QPA_PLATFORMTHEME=gtk3
+  '';
 }

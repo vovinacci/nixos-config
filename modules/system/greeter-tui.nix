@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 # Text login through greetd and tuigreet, offering every installed Wayland
-# session (Plasma, labwc, LXQt on labwc) from tuigreet's session menu (F3).
-# darkhero has its own greetd setup in desktop-sway.nix, fixed to sway.
+# session (sway, Plasma, labwc, LXQt on labwc) from tuigreet's session menu
+# (F3).
 #
 # Logging in here instead of through SDDM costs Plasma only SDDM's extras:
 # user avatars and switching users from the lock screen. gnome-keyring still
