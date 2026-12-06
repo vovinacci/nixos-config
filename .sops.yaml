@@ -1,5 +1,6 @@
 keys:
   - &host_darkhero_persist age1sply9vlhfpdsf225aent3qxx8x0p38nqwwkly4vl9dpn0zyatsrqupu3rh
+  - &host_padawan age1avtkt4rxhpuqztx2a424nagqkenzkp8ugzgx7d43ze4srlcsxy6qszdm7c
   - &user_darkhero age18p5x7dlqf285g9jwv0pchvkwqj2ucfkva90r4f7kyz3jfz0xcyeqxem53g
   - &yubikey_vovin age1yubikey1qvwfugppvzvlwvcmcwfr35vru8gh6607pnemjf0rtvjd5y5xlnsezkr6p4x
 
@@ -8,5 +9,6 @@ creation_rules:
     key_groups:
       - age:
           - *host_darkhero_persist
+          - *host_padawan
           - *user_darkhero
           - *yubikey_vovin
