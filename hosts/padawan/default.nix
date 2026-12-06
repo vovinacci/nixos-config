@@ -35,6 +35,16 @@
   # Render a panic as a QR code of the kernel log, as on darkhero.
   boot.kernelParams = [ "drm.panic_screen=qr_code" ];
 
+  # Goodix 27c6:6594 fingerprint reader (libfprint driver goodixmoc). fprintd
+  # turns on fprintAuth for every PAM service: sudo, polkit and the TTY accept
+  # a finger or the password, and Plasma's lock screen gets its own
+  # kde-fingerprint service. Disk unlock does not use it: a reader only
+  # reports a match and holds no secret LUKS could use.
+  services.fprintd.enable = true;
+  # The login at tuigreet stays password-only: gnome-keyring unlocks with the
+  # login password, so a finger login would leave the keyring locked.
+  security.pam.services.greetd.fprintAuth = false;
+
   sops = {
     defaultSopsFile = ../../secrets/secrets.sops.yaml;
     # SSH key bind mount from impermanence happens after neededForUsers secrets run.

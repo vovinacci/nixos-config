@@ -17,6 +17,8 @@
       # tuigreet's last user and session, so the login screen preselects them.
       # Written by the greeter, which runs as user greeter.
       { directory = "/var/cache/tuigreet"; user = "greeter"; group = "greeter"; mode = "0755"; }
+      # Enrolled fingerprints (fprintd); without it every reboot loses them.
+      { directory = "/var/lib/fprint"; mode = "0700"; }
       # Account pictures shown by Plasma (accounts-daemon, enabled by plasma6).
       "/var/lib/AccountsService"
       # Screen brightness, restored at boot by systemd-backlight.
