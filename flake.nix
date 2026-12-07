@@ -2,7 +2,7 @@
   description = "darkhero fleet config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     impermanence = {
       url = "github:nix-community/impermanence";

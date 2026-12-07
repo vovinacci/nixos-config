@@ -68,7 +68,6 @@
   # device and go straight to the password prompt. With fido2-device=auto the
   # FIDO2 attempt waits for the token. A normal boot waits for nothing: the
   # TPM succeeds first and the timeout never starts.
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = true;
   boot.initrd.systemd.fido2.enable = true;
   boot.initrd.luks.devices.keystore = {

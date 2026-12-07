@@ -40,7 +40,6 @@
   # recovery key at the password prompt. Both tokens are named explicitly because
   # token-timeout only waits for configured devices; see the keystore notes in
   # hosts/darkhero/disks.nix for the YubiKey enumeration delay this covers.
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = true;
   boot.initrd.systemd.fido2.enable = true;
   boot.initrd.luks.devices.cryptroot = {

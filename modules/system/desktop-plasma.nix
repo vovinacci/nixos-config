@@ -29,8 +29,6 @@
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     # Extra wallpapers (~217 MiB); the default one ships with plasma-workspace.
     plasma-workspace-wallpapers
-    # The X11 session; only Wayland is offered.
-    kwin-x11
     # Editor, music player and manuals; Neovim covers editing.
     kate
     elisa
