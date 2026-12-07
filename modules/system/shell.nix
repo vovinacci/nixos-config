@@ -4,12 +4,12 @@
   # the user's dotfiles, so the programs.{atuin,zoxide,fzf,bat} NixOS modules -
   # which inject system-wide shell init - are deliberately not used.
   environment.systemPackages = with pkgs; [
-    # zsh framework and plugins. Data, not configuration: nothing here is
-    # loaded unless ~/.zshrc sources it. Installing them systemwide gives the
-    # user's dotfiles a stable path to source
-    # (/run/current-system/sw/share/...) instead of a /nix/store path that
-    # breaks at the next garbage collection.
-    oh-my-zsh
+    # zsh plugins. Data, not configuration: nothing here is loaded unless
+    # ~/.zshrc sources it. Installing them systemwide gives the user's
+    # dotfiles a stable path to source (/run/current-system/sw/share/...)
+    # instead of a /nix/store path that breaks at the next garbage collection.
+    # oh-my-zsh is not here: dotfiles clones it into ~/.local/share/oh-my-zsh,
+    # so `omz update` can update it in place.
     zsh-powerlevel10k
     zsh-fzf-tab
     zsh-autosuggestions
@@ -45,11 +45,10 @@
   # The system profile links only the directories in environment.pathsToLink.
   # `/share/zsh` is there by default (so powerlevel10k, zsh-autosuggestions and
   # zsh-history-substring-search arrive under share/zsh/{themes,plugins}), but
-  # these three install to a directory of their own and would be dropped from
+  # these two install to a directory of their own and would be dropped from
   # the profile without being listed here - the package is in the closure, yet
   # nothing appears under /run/current-system/sw/share.
   environment.pathsToLink = [
-    "/share/oh-my-zsh"
     "/share/fzf-tab"
     "/share/zsh-syntax-highlighting"
   ];
