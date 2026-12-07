@@ -35,6 +35,10 @@
   # Render a panic as a QR code of the kernel log, as on darkhero.
   boot.kernelParams = [ "drm.panic_screen=qr_code" ];
 
+  # Secure Boot key management (create-keys, enroll-keys, verify); the keys
+  # live in /var/lib/sbctl (impermanence.nix).
+  environment.systemPackages = [ pkgs.sbctl ];
+
   # Goodix 27c6:6594 fingerprint reader (libfprint driver goodixmoc). fprintd
   # turns on fprintAuth for every PAM service: sudo and polkit accept a finger
   # or the password, and Plasma's lock screen gets its own kde-fingerprint
