@@ -140,13 +140,13 @@
     # itself (via mise), Firefox from programs.firefox.
     microsoft-edge
 
-    # neovim language servers; nvim-lspconfig finds them on PATH
-    lua-language-server
+    # Language servers mason does not install for nvim-config, kept on PATH
+    # for nvim-lspconfig and other editors. lua-language-server,
+    # rust-analyzer and gopls come from mason, pinned by nvim-config's
+    # mason-lock.json.
     nil
     typescript-language-server
     vscode-langservers-extracted
-    rust-analyzer
-    gopls
     pyright
     jdt-language-server
     tree-sitter
