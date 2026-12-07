@@ -19,7 +19,7 @@
 
     # data tools
     jq
-    yq
+    yq-go        # mikefarah yq v4: the ws scripts and agents-home use its syntax
     parallel
     dos2unix
     rename
