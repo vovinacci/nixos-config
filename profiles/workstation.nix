@@ -14,6 +14,7 @@
     ../modules/system/memory-tools.nix
     ../modules/system/shell.nix
     ../modules/system/dev.nix
+    ../modules/system/ai-update.nix
     ../modules/system/apps.nix
     ../modules/system/media.nix
   ];
