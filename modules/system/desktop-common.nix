@@ -75,7 +75,12 @@
       accent = [ "blue" ];
       shade  = "dark";
     })
-    papirus-icon-theme
+    # Papirus with Catppuccin Mocha blue folders; it contains the whole Papirus
+    # theme (Papirus-Dark included), so papirus-icon-theme is not listed.
+    (catppuccin-papirus-folders.override {
+      flavor = "mocha";
+      accent = "blue";
+    })
     catppuccin-cursors.mochaDark
   ];
 
