@@ -27,11 +27,14 @@
     };
   };
 
-  # Secure Boot: lanzaboote signs every generation (kernel, initrd and
-  # command line as one UKI) with the sbctl keys in /var/lib/sbctl
+  # Secure Boot: lanzaboote signs one stub per generation, which pins its
+  # kernel, initrd and command line, with the sbctl keys in /var/lib/sbctl
   # (impermanence.nix). The firmware holds these keys plus Microsoft's, which
   # fwupd capsules and option ROMs are signed with. PCR 7 then reflects "Secure
   # Boot on, these keys", which the disk's TPM2 token is bound to (disks.nix).
+  # Only the stubs in EFI/Linux/ are signed; they load the kernel and initrd
+  # from EFI/nixos/ and check them by hash. `sbctl verify` reports those as
+  # unsigned, which is correct: never delete them, every boot entry needs them.
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
