@@ -185,7 +185,7 @@ nh os build-vm -H padawan
 ./result/bin/run-padawan-vm
 ```
 
-tuigreet offers the Plasma, labwc and LXQt sessions (F3). The TPM, YubiKey,
+tuigreet offers the Plasma session (F3). The TPM, YubiKey,
 battery and suspend cannot be tested this way.
 
 ---

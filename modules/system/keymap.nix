@@ -5,7 +5,8 @@
     enable      = true;
     serviceMode = "user";    # user session so it can reach WAYLAND_DISPLAY for app detection
     userName    = username;
-    withWlroots = true;      # Sway is wlroots-based; enables per-application remaps
+    # The window-tracking backends (withWlroots, withKDE) come from the
+    # desktop profiles: sway.nix and plasma.nix.
     watch       = true;      # also grab keyboards plugged in after login
     # exact_match: without it xremap still matches when extra modifiers are
     # held, so Super+Shift+C/V left as Ctrl+Shift+C/V and sway's $mod+Shift+c

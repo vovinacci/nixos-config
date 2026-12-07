@@ -3,15 +3,14 @@
     ./hardware-configuration.nix
     ./disks.nix
     ./impermanence.nix
-    # Experiment: Plasma as a second session next to sway, chosen in
-    # tuigreet (F3). Remove both lines to end it.
-    ../../modules/system/desktop-plasma.nix
   ];
 
-  # Per-application remaps in Plasma need xremap's KDE backend as well.
-  services.xremap.withKDE = true;
-
   networking.hostName = "darkhero";
+
+  # plasma6 enables power-profiles-daemon for every host. darkhero is a desktop
+  # without a battery: no profiles to switch, and with the daemon gone Plasma's
+  # Power and Battery applet has nothing to show. Laptops get it from power.nix.
+  services.power-profiles-daemon.enable = false;
 
   boot.loader = {
     efi = {

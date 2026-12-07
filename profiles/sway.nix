@@ -7,4 +7,7 @@
     ../modules/system/desktop-sway.nix
     ../modules/system/sway-scripts.nix
   ];
+
+  # Per-application remaps in sway need xremap's wlroots backend.
+  services.xremap.withWlroots = true;
 }
