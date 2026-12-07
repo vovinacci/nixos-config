@@ -25,20 +25,25 @@
 #   mount /dev/mapper/cryptroot /mnt
 #   btrfs subvolume create /mnt/@nix /mnt/@persist /mnt/@home /mnt/@swap
 #   umount /mnt
-# The passphrase given to luksFormat is the recovery key. TPM2 is enrolled
-# after the first boot, once Secure Boot is on (PCR 7 changes when it is turned
-# on, when keys are enrolled and with every dbx update):
-#   systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/disk/by-partlabel/padawan-crypt
+# The passphrase given to luksFormat is the recovery key. The YubiKey (FIDO2,
+# with PIN) and TPM2 are enrolled after the first boot, TPM2 only once Secure
+# Boot is on (PCR 7 changes when it is turned on, when keys are enrolled and
+# with every dbx update):
+#   systemd-cryptenroll --fido2-device=auto /dev/disk/by-partlabel/padawan-crypt
+#   systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-partlabel/padawan-crypt
 #
-# PCR 7 with Secure Boot on (hosts/padawan/default.nix) means only a boot chain
-# signed with this machine's keys gets the TPM key. The PIN stays as a second
-# factor against a stolen laptop; the TPM limits how fast it can be guessed.
+# TPM2 needs no PIN: with Secure Boot on (hosts/padawan/default.nix) PCR 7
+# holds "Secure Boot on, this machine's keys", so only a boot chain signed with
+# them gets the key, and the kernel command line is part of the signed UKI. A
+# stolen laptop boots to the login screen; the login password protects the
+# data from there.
 {
-  # One unlock method only: when crypttab names several, systemd-cryptsetup
-  # uses PKCS#11, else FIDO2, else TPM2, never one after another. TPM2 with PIN
-  # first; if it fails (PCR 7 changed), the recovery key at the password
-  # prompt. The YubiKey FIDO2 slots stay enrolled for a rescue system:
-  #   systemd-cryptsetup attach cryptroot /dev/disk/by-partlabel/padawan-crypt - fido2-device=auto
+  # systemd-cryptsetup 262 hands every LUKS2 token to libcryptsetup, whatever
+  # crypttab names, and tries them first without a PIN: the TPM2 token (no
+  # PIN) unlocks at once. If it refuses (PCR 7 changed), one PIN prompt
+  # follows and the YubiKey's FIDO2 token takes it, then a touch; the recovery
+  # key is last. Keep the TPM2 token PIN-less: with a PIN, the FIDO2 tokens are
+  # tried before it and the YubiKey always wins.
   boot.initrd.systemd.tpm2.enable = true;
   boot.initrd.luks.devices.cryptroot = {
     device = "/dev/disk/by-partlabel/padawan-crypt";
