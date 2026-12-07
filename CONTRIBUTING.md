@@ -45,7 +45,7 @@ program installed twice - in two `environment.systemPackages` lists, or once as 
 package and once by the module that already installs it. Before adding a package,
 grep for it across `modules/` and check whether an option already provides it:
 
-- `services.blueman.enable` installs `blueman`
+- `services.blueman.enable` installs `blueman` (in `desktop-wlroots.nix`, sway hosts only)
 - `hardware.logitech.wireless.enableGraphical` installs `solaar`
 - `programs.sway.extraPackages` installs `swaylock` and `swayidle`
 - `programs.firefox`, `programs.yazi` (not used: see `shell.nix`), `programs.neovim`, `programs.git`,

@@ -63,6 +63,9 @@
 
   environment.systemPackages = with pkgs; [
     ghostty
+    # wl-copy/wl-paste for every session: yazi's wl-clipboard plugin and the
+    # sway bindings use them.
+    wl-clipboard
     ddcutil
 
     # GTK theme, icons and cursor; selected by the user's GTK settings.
