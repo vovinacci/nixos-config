@@ -13,8 +13,10 @@
       canTouchEfiVariables = true;
       efiSysMountPoint = "/boot/efi";
     };
+    # lanzaboote installs systemd-boot itself, with signed UKIs; it reads
+    # configurationLimit and editor from here.
     systemd-boot = {
-      enable = true;
+      enable = lib.mkForce false;
       # /boot/efi is 2 GiB, as on darkhero; 10 generations fit with room to
       # spare. Keep programs.nh.clean's --keep (modules/system/common.nix) >=
       # this.
@@ -23,6 +25,16 @@
       # which would give a root shell on a disk the TPM has already unlocked.
       editor = false;
     };
+  };
+
+  # Secure Boot: lanzaboote signs every generation (kernel, initrd and
+  # command line as one UKI) with the sbctl keys in /var/lib/sbctl
+  # (impermanence.nix). The firmware holds these keys plus Microsoft's, which
+  # fwupd capsules and option ROMs are signed with. PCR 7 then reflects "Secure
+  # Boot on, these keys", which the disk's TPM2 token is bound to (disks.nix).
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
   };
 
   # Latest kernel: the Ryzen AI 400 (Gorgon Point) CPU and its iGPU are 2026

@@ -25,29 +25,27 @@
 #   mount /dev/mapper/cryptroot /mnt
 #   btrfs subvolume create /mnt/@nix /mnt/@persist /mnt/@home /mnt/@swap
 #   umount /mnt
-# The passphrase given to luksFormat is the recovery key. TPM2 and the
-# YubiKey are enrolled after the first boot:
-#   systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/disk/by-partlabel/padawan-crypt
-#   systemd-cryptenroll --fido2-device=auto /dev/disk/by-partlabel/padawan-crypt
+# The passphrase given to luksFormat is the recovery key. TPM2 is enrolled
+# after the first boot, once Secure Boot is on (PCR 7 changes when it is turned
+# on, when keys are enrolled and with every dbx update):
+#   systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/disk/by-partlabel/padawan-crypt
 #
-# The TPM2 token needs a PIN because Secure Boot is off: PCR 7 then has the
-# same value whatever is booted, so a TPM key bound to it alone would unlock
-# the disk for a USB stick booted on a stolen laptop. With Secure Boot
-# (lanzaboote) in place, the PIN could go.
+# PCR 7 with Secure Boot on (hosts/padawan/default.nix) means only a boot chain
+# signed with this machine's keys gets the TPM key. The PIN stays as a second
+# factor against a stolen laptop; the TPM limits how fast it can be guessed.
 {
-  # Unlock order comes from systemd-cryptsetup's determine_token_type(): TPM2
-  # (bound to PCR 7, with PIN) first, then the YubiKey (FIDO2), then the
-  # recovery key at the password prompt. Both tokens are named explicitly because
-  # token-timeout only waits for configured devices; see the keystore notes in
-  # hosts/darkhero/disks.nix for the YubiKey enumeration delay this covers.
+  # One unlock method only: when crypttab names several, systemd-cryptsetup
+  # uses PKCS#11, else FIDO2, else TPM2, never one after another. TPM2 with PIN
+  # first; if it fails (PCR 7 changed), the recovery key at the password
+  # prompt. The YubiKey FIDO2 slots stay enrolled for a rescue system:
+  #   systemd-cryptsetup attach cryptroot /dev/disk/by-partlabel/padawan-crypt - fido2-device=auto
   boot.initrd.systemd.tpm2.enable = true;
-  boot.initrd.systemd.fido2.enable = true;
   boot.initrd.luks.devices.cryptroot = {
     device = "/dev/disk/by-partlabel/padawan-crypt";
     # TRIM passes through to the SSD. Reveals which blocks are free, which is
     # accepted here for the drive's wear and write speed.
     allowDiscards = true;
-    crypttabExtraOpts = [ "tpm2-device=auto" "fido2-device=auto" "token-timeout=30s" ];
+    crypttabExtraOpts = [ "tpm2-device=auto" "token-timeout=30s" ];
   };
 
   services.fstrim.enable = true;

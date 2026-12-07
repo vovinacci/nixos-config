@@ -20,6 +20,14 @@
     # lost aws-lc's openssl.pc that way).
     nix-ai-tools.url = "github:numtide/nix-ai-tools";
 
+    # Secure Boot: signs every generation as a UKI (hosts/padawan/default.nix).
+    # Pinned to a release tag; the module is inert on hosts that do not
+    # enable it.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,6 +53,7 @@
     self,
     nixpkgs,
     impermanence,
+    lanzaboote,
     nix-ai-tools,
     nix-index-database,
     scorch,
@@ -73,6 +82,7 @@
           ./hosts/${hostname}/default.nix
           ./modules/system/common.nix
           impermanence.nixosModules.impermanence
+          lanzaboote.nixosModules.lanzaboote
           nix-index-database.nixosModules.nix-index
           sops-nix.nixosModules.sops
           xremap.nixosModules.default
