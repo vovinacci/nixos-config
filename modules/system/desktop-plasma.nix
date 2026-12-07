@@ -6,7 +6,7 @@
 # KRunner, window rules, Baloo indexing) live in the user's dotfiles.
 #
 # One Secret Service for every session: gnome-keyring (desktop-common.nix),
-# so Electron apps find the same secrets in Plasma and in labwc. KWallet's
+# so Electron apps find the same secrets in Plasma and in sway. KWallet's
 # own Secret Service API must stay off, in the dotfiles' kwalletrc
 # ([org.freedesktop.secrets] apiEnabled=false); otherwise whichever daemon
 # claims org.freedesktop.secrets first wins.
@@ -44,8 +44,20 @@
   ];
   services.orca.enable = false;
 
+  # Plasma side of the sway look (THEME-kde-from-sway.md): Catppuccin Mocha,
+  # blue accent. Global theme, colour scheme, Plasma style, window decoration
+  # and splash; selected per user in System Settings or with
+  # plasma-apply-lookandfeel. GTK theme, icons and cursor: desktop-common.nix.
+  environment.systemPackages = [
+    (pkgs.catppuccin-kde.override {
+      flavour = [ "mocha" ];
+      accents = [ "blue" ];
+      winDecStyles = [ "modern" ];
+    })
+  ];
+
   # plasma6 hooks DrKonqi into every core dump on the system. Outside a Plasma
-  # session (labwc, LXQt) its per-user launcher aborts, and each abort is a
+  # session (sway) its per-user launcher aborts, and each abort is a
   # new core dump that starts another launcher - seen as a loop of failed
   # drkonqi-coredump-launcher units in the VM. Crashes stay in coredumpctl.
   systemd.services."drkonqi-coredump-processor@".wantedBy = lib.mkForce [ ];

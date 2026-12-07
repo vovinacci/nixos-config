@@ -3,15 +3,18 @@
     ../modules/system/audio.nix
     ../modules/system/desktop-common.nix
     ../modules/system/docker.nix
+    ../modules/system/vms.nix
     ../modules/system/gaming.nix
     ../modules/system/gpu.nix
     ../modules/system/input.nix
     ../modules/system/keymap.nix
     ../modules/system/networking.nix
+    ../modules/system/printing.nix
     ../modules/system/bluetooth.nix
     ../modules/system/memory-tools.nix
     ../modules/system/shell.nix
     ../modules/system/dev.nix
+    ../modules/system/ai-update.nix
     ../modules/system/apps.nix
     ../modules/system/media.nix
   ];

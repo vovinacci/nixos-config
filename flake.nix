@@ -83,13 +83,13 @@
       darkhero = mkSystem {
         hostname = "darkhero";
         username = "vovin";
-        profiles = [ ./profiles/workstation.nix ./profiles/sway.nix ];
+        profiles = [ ./profiles/workstation.nix ./profiles/sway.nix ./profiles/plasma.nix ];
       };
 
       padawan = mkSystem {
         hostname = "padawan";
         username = "vovin";
-        profiles = [ ./profiles/workstation.nix ./profiles/laptop.nix ];
+        profiles = [ ./profiles/workstation.nix ./profiles/plasma.nix ./profiles/laptop.nix ];
       };
     };
   };

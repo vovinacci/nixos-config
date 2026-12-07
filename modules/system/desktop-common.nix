@@ -63,6 +63,9 @@
 
   environment.systemPackages = with pkgs; [
     ghostty
+    # wl-copy/wl-paste for every session: yazi's wl-clipboard plugin and the
+    # sway bindings use them.
+    wl-clipboard
     ddcutil
 
     # GTK theme, icons and cursor; selected by the user's GTK settings.
@@ -72,7 +75,12 @@
       accent = [ "blue" ];
       shade  = "dark";
     })
-    papirus-icon-theme
+    # Papirus with Catppuccin Mocha blue folders; it contains the whole Papirus
+    # theme (Papirus-Dark included), so papirus-icon-theme is not listed.
+    (catppuccin-papirus-folders.override {
+      flavor = "mocha";
+      accent = "blue";
+    })
     catppuccin-cursors.mochaDark
   ];
 

@@ -126,7 +126,6 @@
     lynx
     w3m
     postman
-    keybase
     winbox
 
     # language runtimes: mise, plus `usage`, which mise's generated shell

@@ -10,6 +10,11 @@
       "/var/lib/bluetooth"
       # fwupd metadata cache; without it every boot re-downloads the LVFS index.
       "/var/lib/fwupd"
+      # tuigreet's last user and session, so the login screen preselects them.
+      # Written by the greeter, which runs as user greeter.
+      { directory = "/var/cache/tuigreet"; user = "greeter"; group = "greeter"; mode = "0755"; }
+      # Account pictures shown by Plasma (accounts-daemon, enabled by plasma6).
+      "/var/lib/AccountsService"
       # systemd timer stamps. Without these, Persistent= timers (nh-clean,
       # fwupd-refresh, fstrim) reset their "last run" on every boot and a
       # weekly timer on a machine rebooted more often than weekly never fires.
