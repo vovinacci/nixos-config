@@ -8,7 +8,7 @@
     git-lfs
 
     # shell tools
-    chezmoi    # dotfiles manager
+    chezmoi      # dotfiles manager
     gnumake
     shellcheck
     shfmt
@@ -19,7 +19,7 @@
 
     # data tools
     jq
-    yq-go        # mikefarah yq v4: the ws scripts and agents-home use its syntax
+    yq-go      # mikefarah yq v4
     parallel
     dos2unix
     rename
