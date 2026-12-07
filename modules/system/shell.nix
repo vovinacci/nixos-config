@@ -26,6 +26,7 @@
     delta        # git pager
     difftastic   # structural diff, on demand
     tmux
+    fastfetch    # config in dotfiles, ~/.config/fastfetch/config.jsonc
 
     # Plain package, not programs.yazi: that module always passes a settings
     # submodule ({ yazi = {}; theme = {}; ... }), which fails the wrapper's
