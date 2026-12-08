@@ -72,7 +72,7 @@
         modules = [
           {
             nixpkgs.overlays = [
-              (final: prev: {
+              (_final: prev: {
                 ai-tools = nix-ai-tools.packages.${prev.stdenv.hostPlatform.system};
                 # Own flake, not nixpkgs; installed by modules/system/gaming.nix.
                 scorch = scorch.packages.${prev.stdenv.hostPlatform.system}.default;

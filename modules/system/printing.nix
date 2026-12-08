@@ -1,4 +1,4 @@
-{ ... }:
+_:
 # Network printers, found over mDNS and driven driverless (IPP Everywhere),
 # for example the Canon LBP6230dw at home. No vendor driver is installed:
 # CUPS builds the queue from the printer's own description. Add the printer

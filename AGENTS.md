@@ -121,6 +121,18 @@ nix eval --json .#nixosConfigurations.darkhero.config.environment.systemPackages
 For anything touching boot, filesystems, or impermanence, propose a VM build
 (`nh os build-vm`) and say so in your report.
 
+CI (`.github/workflows/ci.yml`) runs on every push and pull request:
+`nix flake check --no-build`, the `drvPath` evaluation of every host, statix
+(rules in `statix.toml`), deadnix and gitleaks. Run the same lint before
+committing:
+
+```shell
+nix shell --inputs-from . nixpkgs#statix nixpkgs#deadnix -c sh -c \
+  'statix check . && deadnix --no-lambda-pattern-names --fail .'
+```
+
+CI evaluates only; a green run does not mean the host switches or boots.
+
 ## Report Honestly
 
 State what you verified and how. If evaluation still warns, say so and quote the

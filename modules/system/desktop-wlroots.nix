@@ -13,7 +13,7 @@
   # sway-session.target instead.
   services.blueman.enable = true;
   nixpkgs.overlays = [
-    (final: prev: {
+    (_final: prev: {
       blueman = prev.blueman.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
           rm -f $out/etc/xdg/autostart/blueman.desktop

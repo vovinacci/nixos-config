@@ -1,0 +1,45 @@
+name: check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+# Evaluation only: a full build of a desktop host does not fit a hosted
+# runner. A green run says the configuration evaluates; whether it switches
+# and boots is checked on the host (docs/operations.md).
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Flake check
+        run: nix flake check --no-build
+
+      - name: Evaluate hosts
+        run: |
+          for host in $(nix eval --raw .#nixosConfigurations --apply 'c: toString (builtins.attrNames c)'); do
+            echo "== $host"
+            nix eval --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
+            echo
+          done
+
+      # Tools come from the flake's own nixpkgs pin.
+      - name: Lint
+        run: |
+          nix shell --inputs-from . nixpkgs#statix nixpkgs#deadnix -c sh -c \
+            'statix check . && deadnix --no-lambda-pattern-names --fail .'
+
+      - name: Secrets
+        run: nix shell --inputs-from . nixpkgs#gitleaks -c gitleaks dir --no-banner --redact .

@@ -1,0 +1,3 @@
+# repeated_keys: flat dotted keys (boot.x = ...; boot.y = ...;) keep each
+# setting next to its comment, which this repo prefers over nesting.
+disabled = [ "repeated_keys" ]
