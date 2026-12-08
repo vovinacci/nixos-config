@@ -17,8 +17,7 @@
     # zsh's fzf cd on Alt+Shift+C. The terminal gets only copy, paste, cut and
     # select all: zsh keeps every other Alt key (word moves, Alt+.), and
     # Ghostty's own Alt+[ ] and Alt+Shift+[ ] (splits, tabs; dotfiles).
-    # Cost: Alt+letter no longer opens menus (F10 does), and Alt+Left is no
-    # longer Back in browsers.
+    # Cost: Alt+letter no longer opens menus (F10 does).
     config.keymap = [
       {
         name = "terminals";
@@ -28,6 +27,19 @@
           "SUPER-c" = "C-Shift-c"; "SUPER-v" = "C-Shift-v"; "SUPER-x" = "C-Shift-x";
           "Alt-c"   = "C-Shift-c"; "Alt-v"   = "C-Shift-v"; "Alt-x"   = "C-Shift-x";
           "Alt-a"   = "C-Shift-a";
+        };
+      }
+      # Browsers: Alt+[ ] go back and forward, as Cmd+[ ] on a Mac (Firefox's
+      # own Alt+Left/Right). Alt+Left/Right do nothing here: Home/End through
+      # xremap misfired in Firefox (history jumps), and its own back/forward
+      # is not wanted on those keys.
+      {
+        name = "browsers";
+        exact_match = true;
+        application.only = [ "firefox" ];
+        remap = {
+          "Alt-leftbrace" = "Alt-left"; "Alt-rightbrace" = "Alt-right";
+          "Alt-left" = [ ]; "Alt-right" = [ ];
         };
       }
       {

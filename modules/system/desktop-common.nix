@@ -59,7 +59,12 @@
   # accessibility bus" and pause at startup waiting for it.
   services.gnome.at-spi2-core.enable = true;
 
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+    # Alt alone does not show the menu bar (F10 still does): Alt is the Cmd
+    # key here (xremap, keymap.nix), so tapping or releasing it is common.
+    preferences."ui.key.menuAccessKeyFocuses" = false;
+  };
 
   environment.systemPackages = with pkgs; [
     ghostty
