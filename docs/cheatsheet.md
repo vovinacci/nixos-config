@@ -24,7 +24,7 @@ nix eval --raw .#nixosConfigurations.darkhero.config.system.build.toplevel.drvPa
 ```shell
 nh os info                 # list generations
 nh os rollback             # back to the previous generation
-nh clean all --keep 10     # what the weekly timer runs
+nh clean all --keep 10 --keep-since 14d  # what the weekly timer runs
 ```
 
 Or pick an older entry in the systemd-boot menu. See [Operations](operations.md#rollback).

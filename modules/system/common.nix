@@ -1,7 +1,6 @@
 { config, pkgs, username, ... }: {
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
-    auto-optimise-store = true;
     # root is already trusted by the nixpkgs default; the user is in wheel.
     trusted-users = [ "@wheel" ];
   };
@@ -17,10 +16,22 @@
     # is also unnecessary - nh defaults the host to the current hostname.
     flake = "/etc/nixos";
     clean.enable = true;
+    # Persistent timers: a laptop asleep at Monday 00:00 catches up after it
+    # wakes or boots.
     clean.dates = "weekly";
     # Keep >= boot.loader.systemd-boot.configurationLimit (10), or the boot
-    # menu gets starved. See docs/operations.md.
-    clean.extraArgs = "--keep 10";
+    # menu gets starved (lanzaboote takes the same limit). See
+    # docs/operations.md. The age window keeps two weeks of switches even on
+    # a day with many.
+    clean.extraArgs = "--keep 10 --keep-since 14d";
+  };
+
+  # Store dedup as a weekly job instead of auto-optimise-store, which slows
+  # every build. Thursday, so it does not run together with nh clean on the
+  # Monday catch-up.
+  nix.optimise = {
+    automatic = true;
+    dates = [ "Thu" ];
   };
 
   nixpkgs.config.allowUnfree = true;

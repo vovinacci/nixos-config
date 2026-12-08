@@ -198,7 +198,7 @@ Remove old generations and collect unreferenced store paths, with the same
 retention as the automatic run:
 
 ```shell
-nh clean all --keep 10
+nh clean all --keep 10 --keep-since 14d
 ```
 
 Avoid `nix-collect-garbage -d`: it deletes every old generation, leaving nothing
@@ -208,18 +208,17 @@ to roll back to.
 
 Configured in `modules/system/common.nix` via `programs.nh.clean`:
 
-- Runs **weekly** (systemd timer: `nh-clean.timer`).
-- Keeps the **last 10 generations** and deletes the rest (`--keep 10`), matching
-  the 10 boot menu entries.
-
-`--keep-since` would also keep every generation younger than the given age: nh
-keeps a generation that satisfies *either* flag, so after a busy week the store
-holds more generations than the menu shows.
+- Runs **weekly**, Monday 00:00 (systemd timer: `nh-clean.timer`). The timer is
+  persistent: a laptop asleep at that time runs it after it wakes or boots.
+- Keeps the **last 10 generations**, matching the 10 boot menu entries, and also
+  every generation younger than **14 days** (`--keep 10 --keep-since 14d`): nh
+  keeps a generation that satisfies *either* flag, so a day with many switches
+  cannot push last week's known-good generation out.
 
 `--keep` and `boot.loader.systemd-boot.configurationLimit` are independent. `--keep`
 controls how many generations survive garbage collection in `/nix` (per profile:
 system and user profiles). `configurationLimit` (set to **10** in
-`hosts/darkhero/default.nix`) controls how many entries the bootloader writes to the
+each `hosts/<host>/default.nix`; lanzaboote on padawan takes the same value) controls how many entries the bootloader writes to the
 2 GiB ESP. Each distinct kernel + initrd pair costs ~90M there, and generations
 sharing a pair share its files, so 10 entries leave ample room. Menu entries change
 only when the bootloader is reinstalled (`nh os boot` or `switch`), not on
@@ -228,16 +227,18 @@ generation simply has no menu entry. Keeping *fewer* than `configurationLimit` i
 the mistake to avoid, since it starves the boot menu.
 
 `nh-clean.timer` uses `Persistent=true`, which requires `/var/lib/systemd/timers` to
-survive reboots. That directory is listed in `hosts/darkhero/impermanence.nix`; if it
+survive reboots. That directory is listed in each `hosts/<host>/impermanence.nix`; if it
 is ever removed from that list, the timer silently resets its last-run stamp on every
 boot and a weekly job will never fire on a machine that reboots more often than
 weekly.
 
 ### Store Optimisation
 
-`nix.settings.auto-optimise-store = true` is set in `modules/system/common.nix`.
-The store is hard-link deduplicated automatically after every build - no manual action
-required.
+`nix.optimise.automatic` in `modules/system/common.nix` hard-link deduplicates the
+store weekly, on Thursday (`nix-optimise.timer`, persistent, up to 30 min random
+delay), so it never runs together with the Monday `nh clean` catch-up. It replaces
+`auto-optimise-store`, which deduplicated after every build and slowed each one.
+Manual run: `nix store optimise`.
 
 ---
 
