@@ -133,7 +133,18 @@
   users.defaultUserShell = pkgs.zsh;
 
   time.timeZone = "Europe/Kyiv";
-  i18n.defaultLocale = "en_US.UTF-8";
+  # British English with Ukrainian money, units and paper. No locale combines
+  # English words with Ukrainian dates: en_GB time is the closest (dd/mm/yyyy,
+  # 24-hour, Monday first). Numbers stay English: a decimal comma breaks scripts.
+  # Plasma reads its own copy of these in dotfiles (plasma-localerc).
+  i18n.defaultLocale = "en_GB.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_MONETARY = "uk_UA.UTF-8";
+    LC_MEASUREMENT = "uk_UA.UTF-8";
+    LC_PAPER = "uk_UA.UTF-8";
+  };
+  # Tools and scripts that ask for en_US by name.
+  i18n.extraLocales = [ "en_US.UTF-8/UTF-8" ];
 
   console = {
     useXkbConfig = true;
@@ -141,6 +152,11 @@
 
   services.xserver.xkb = {
     layout  = "us,ua";
-    options = "grp:ctrl_space_toggle,compose:ralt";
+    # altgr-intl: accents on right Alt (AltGr+e = e acute), quotes stay plain.
+    # Right Alt is AltGr now, so Compose moves to right Ctrl (PrtSc is
+    # Plasma's screenshot key) and to Menu on keyboards that have one.
+    # Keep in step with dotfiles' sway input block.
+    variant = "altgr-intl,";
+    options = "grp:ctrl_space_toggle,compose:rctrl,compose:menu";
   };
 }
