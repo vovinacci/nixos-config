@@ -55,6 +55,7 @@
     maven
     scala
     sbt
+    coursier   # nvim-metals installs the Metals server through it
     groovy
 
     # cloud
