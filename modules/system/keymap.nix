@@ -43,6 +43,8 @@
           # Tabs and windows
           "Alt-t" = "C-t"; "Alt-Shift-t" = "C-Shift-t"; "Alt-w" = "C-w";
           "Alt-n" = "C-n"; "Alt-l" = "C-l"; "Alt-r" = "C-r"; "Alt-q" = "C-q";
+          # Previous/next tab, as Cmd+Shift+[ ] on a Mac (Ghostty binds its own)
+          "Alt-Shift-leftbrace" = "C-pageup"; "Alt-Shift-rightbrace" = "C-pagedown";
           # Text navigation
           "Alt-left" = "home"; "Alt-right" = "end"; "Alt-backspace" = "C-backspace";
         };
