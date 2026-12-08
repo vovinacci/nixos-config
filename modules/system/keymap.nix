@@ -11,9 +11,14 @@
     # exact_match: without it xremap still matches when extra modifiers are
     # held, so Super+Shift+C/V left as Ctrl+Shift+C/V and sway's $mod+Shift+c
     # (reload) and $mod+Shift+v (clipboard history) never fired.
-    # Alt+C/V/X sit where Cmd is on a Mac keyboard; Super+C/V/X stay as well.
-    # Shift+Alt+V is left alone (exact_match): Plasma opens the clipboard
-    # history with it (dotfiles), and zsh moves fzf's Alt+C to Alt+Shift+C.
+    # Alt sits where Cmd is on a Mac keyboard, so Alt+key does what Cmd+key
+    # does there; Super+C/V/X stay as well. Left alone (exact_match): Alt+1..9
+    # and Shift+Alt+V (Plasma: desktops, clipboard history; dotfiles), and
+    # zsh's fzf cd on Alt+Shift+C. The terminal gets only copy, paste, cut and
+    # select all: zsh keeps every other Alt key (word moves, Alt+.), and
+    # Ghostty's own Alt+[ ] and Alt+Shift+[ ] (splits, tabs; dotfiles).
+    # Cost: Alt+letter no longer opens menus (F10 does), and Alt+Left is no
+    # longer Back in browsers.
     config.keymap = [
       {
         name = "terminals";
@@ -22,14 +27,24 @@
         remap = {
           "SUPER-c" = "C-Shift-c"; "SUPER-v" = "C-Shift-v"; "SUPER-x" = "C-Shift-x";
           "Alt-c"   = "C-Shift-c"; "Alt-v"   = "C-Shift-v"; "Alt-x"   = "C-Shift-x";
+          "Alt-a"   = "C-Shift-a";
         };
       }
       {
-        name = "macos-style editing";
+        name = "macos-style keys";
         exact_match = true;
+        application.not = [ "com.mitchellh.ghostty" ];
         remap = {
           "SUPER-c" = "C-c"; "SUPER-v" = "C-v"; "SUPER-x" = "C-x";
-          "Alt-c"   = "C-c"; "Alt-v"   = "C-v"; "Alt-x"   = "C-x";
+          # Editing
+          "Alt-c" = "C-c"; "Alt-v" = "C-v"; "Alt-x" = "C-x"; "Alt-a" = "C-a";
+          "Alt-z" = "C-z"; "Alt-Shift-z" = "C-Shift-z";
+          "Alt-s" = "C-s"; "Alt-f" = "C-f";
+          # Tabs and windows
+          "Alt-t" = "C-t"; "Alt-Shift-t" = "C-Shift-t"; "Alt-w" = "C-w";
+          "Alt-n" = "C-n"; "Alt-l" = "C-l"; "Alt-r" = "C-r"; "Alt-q" = "C-q";
+          # Text navigation
+          "Alt-left" = "home"; "Alt-right" = "end"; "Alt-backspace" = "C-backspace";
         };
       }
     ];
