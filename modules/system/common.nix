@@ -98,6 +98,11 @@
     libyaml
   ];
 
+  # For programs built outside Nix, such as the runtimes mise downloads: they
+  # look for the CA bundle at their build's default path, which NixOS does not
+  # have. Programs from nixpkgs find it without this.
+  environment.variables.SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+
   # Virtual CD/DVD drives: vhba module, vhba_ctl udev rule for the cdrom group,
   # D-Bus activated cdemu-daemon user service, and the CLI client.
   programs.cdemu = {

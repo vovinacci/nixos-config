@@ -12,7 +12,7 @@
     zoom-us
     teams-for-linux
     vscode
-    jetbrains.idea
+    intellij-idea
     bitwarden-desktop
     bitwarden-cli
   ];

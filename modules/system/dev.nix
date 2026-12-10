@@ -38,6 +38,7 @@
     nmap
     mtr
     dnsutils
+    openssl    # s_client, x509: inspect served certificates and chains
     tcpflow
     tcpreplay
 
@@ -94,6 +95,7 @@
     sops
     age
     age-plugin-yubikey
+    gocryptfs
 
     # linting
     golangci-lint
