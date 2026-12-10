@@ -94,6 +94,9 @@
     sops
     age
     age-plugin-yubikey
+    # Encrypted directory in the home (~/.vault), opened on demand with a
+    # password kept age-encrypted to the YubiKey.
+    gocryptfs
 
     # linting
     golangci-lint
