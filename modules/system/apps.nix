@@ -8,7 +8,9 @@
     slack
     signal-desktop
     telegram-desktop
-    karere
+    # WhatsApp. Not karere: its nixpkgs build (3.x) loses the session on every
+    # restart, and upstream supports only its Flathub build.
+    zapzap
     zoom-us
     teams-for-linux
     vscode
