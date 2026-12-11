@@ -17,6 +17,7 @@
     ../modules/system/ai-update.nix
     ../modules/system/apps.nix
     ../modules/system/media.nix
+    ../modules/system/syncthing.nix
   ];
 
   sops.secrets.user_password_hash = {
