@@ -4,6 +4,7 @@
     ./disks.nix
     ./impermanence.nix
     ./vm.nix
+    ../../modules/system/backup.nix
   ];
 
   networking.hostName = "padawan";
