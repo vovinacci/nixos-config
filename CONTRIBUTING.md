@@ -93,10 +93,7 @@ explaining what must not be re-added.
 ## Workarounds
 
 A workaround in this repo states three things: *what is broken upstream*, *why this
-fixes it*, and *when it can be removed*. Existing examples to follow:
-
-- `modules/system/input.nix` - solaar user service ported from unstable's
-  `programs.solaar`, which nixos-26.05 lacks
+fixes it*, and *when it can be removed*.
 
 Local policy (the udisks polkit rule in `modules/system/desktop-common.nix`) is not a
 workaround - it has no upstream defect

@@ -191,21 +191,35 @@ identity. The host key and user key allow re-encryption without the YubiKey.
 
 ## Secure Boot
 
-Secure Boot is **disabled**. See [Storage](storage.md) for the unlock chain.
+| Host     | Secure Boot | Disk unlock at boot |
+|----------|-------------|---------------------|
+| padawan  | on, lanzaboote (`hosts/padawan/default.nix`) | TPM2 bound to PCR 7, no PIN (`hosts/padawan/disks.nix`) |
+| darkhero | off | see [Storage](storage.md#how-encrypted-data-unlocks-at-boot) |
 
-### Hardening Options
+### How it works on padawan
 
-Two options, in increasing cost:
+lanzaboote replaces the systemd-boot installer: it signs one unified kernel
+image per generation with the keys in `/persist/var/lib/sbctl` (`/var/lib` is
+tmpfs), enrolled next to the Microsoft keys (`sbctl enroll-keys --microsoft`).
+The signed stub ignores kernel command-line edits. PCR 7 records "Secure Boot
+on, these keys", so the TPM2 token releases the disk key only to a boot chain
+signed by them; anything else falls back to the recovery key.
 
-- **TPM2 with a PIN:** `systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto
-  --tpm2-pcrs=7 --tpm2-with-pin=yes` on the keystore. A PIN at every boot; the
-  TPM's dictionary-attack lockout keeps a short PIN safe. No configuration change.
-- **Secure Boot with lanzaboote:** signed boot chain, keys in
-  `/persist/var/lib/sbctl` (`/var/lib` is tmpfs), enrolled with
-  `sbctl enroll-keys --microsoft` - the Microsoft keys are required for the GPU
-  option ROM and Windows. The firmware is already in setup mode. lanzaboote
-  does not install `boot.loader.systemd-boot.windows` entries, so Windows would
-  move to the firmware boot menu. With Secure Boot on, lanzaboote's stub ignores
-  kernel command-line edits, so recovery means turning Secure Boot off in the
-  firmware, after which the YubiKey or recovery key unlocks. Enabling it changes
-  PCR 7: re-enroll the TPM ([Storage](storage.md#keystore)).
+The token is bound to PCR 7 alone, so a kernel or generation change does not
+need re-enrollment. A change to the Secure Boot state or keys (key rotation, a
+firmware update that resets the key database) does: re-enroll with the command
+in the comment of `hosts/padawan/disks.nix`.
+
+Recovery when the signed chain does not boot: turn Secure Boot off in the
+firmware, boot an older generation or installer, unlock with the recovery key,
+fix, then turn it on again and re-enroll the TPM2 token.
+
+### darkhero
+
+The same setup applies: create keys with `sbctl create-keys`, switch the host to
+`boot.lanzaboote`, put the firmware into setup mode, `sbctl enroll-keys
+--microsoft` (the Microsoft keys are needed for the GPU option ROM and
+Windows), then re-enroll the TPM. lanzaboote does not install
+`boot.loader.systemd-boot.windows` entries, so Windows would move to the
+firmware boot menu.
+

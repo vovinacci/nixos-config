@@ -176,8 +176,8 @@ host. Useful for verifying module syntax, service startup, and basic behaviour.
 
 ### Another Host's VM
 
-A host can be tried as a VM on darkhero before it is installed. padawan's
-VM-only overrides are in `hosts/padawan/vm.nix` (no LUKS, GL display, fixed
+A host can be tried as a VM on another host, for example before installing it
+or before a risky change. padawan's VM-only overrides are in `hosts/padawan/vm.nix` (no LUKS, GL display, fixed
 login password `vm`):
 
 ```shell
@@ -198,7 +198,7 @@ Remove old generations and collect unreferenced store paths, with the same
 retention as the automatic run:
 
 ```shell
-nh clean all --keep 10 --keep-since 14d
+nh clean all --keep 10 --keep-since 14d   # values: programs.nh.clean.extraArgs
 ```
 
 Avoid `nix-collect-garbage -d`: it deletes every old generation, leaving nothing
@@ -210,17 +210,18 @@ Configured in `modules/system/common.nix` via `programs.nh.clean`:
 
 - Runs **weekly**, Monday 00:00 (systemd timer: `nh-clean.timer`). The timer is
   persistent: a laptop asleep at that time runs it after it wakes or boots.
-- Keeps the **last 10 generations**, matching the 10 boot menu entries, and also
-  every generation younger than **14 days** (`--keep 10 --keep-since 14d`): nh
-  keeps a generation that satisfies *either* flag, so a day with many switches
+- Keeps the last N generations, N matching the boot menu entries, and also every
+  generation younger than a set age (`--keep` and `--keep-since` in
+  `programs.nh.clean.extraArgs`): nh keeps a generation that satisfies *either* flag, so a day with many switches
   cannot push last week's known-good generation out.
 
 `--keep` and `boot.loader.systemd-boot.configurationLimit` are independent. `--keep`
 controls how many generations survive garbage collection in `/nix` (per profile:
-system and user profiles). `configurationLimit` (set to **10** in
-each `hosts/<host>/default.nix`; lanzaboote on padawan takes the same value) controls how many entries the bootloader writes to the
-2 GiB ESP. Each distinct kernel + initrd pair costs ~90M there, and generations
-sharing a pair share its files, so 10 entries leave ample room. Menu entries change
+system and user profiles). `configurationLimit` (set in each
+`hosts/<host>/default.nix`; lanzaboote on padawan reads the same option) controls
+how many entries the bootloader writes to the ESP. Each distinct kernel + initrd
+pair costs ~90M there, and generations sharing a pair share its files, so the
+configured limit leaves ample room. Menu entries change
 only when the bootloader is reinstalled (`nh os boot` or `switch`), not on
 `nh clean`. Keeping more generations than boot entries is harmless - the extra
 generation simply has no menu entry. Keeping *fewer* than `configurationLimit` is

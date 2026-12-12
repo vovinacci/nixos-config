@@ -26,8 +26,12 @@ does not automate.
 | `tank/crypt/archive` | `/mnt/storage/archive` | irreplaceable data, `copies=2`             |
 | `tank/crypt/backup`  | `/mnt/storage/backup`  | backups                                    |
 
-`/` is a 4 GB tmpfs; what survives a reboot is listed in
-`hosts/darkhero/impermanence.nix`.
+`/` is a tmpfs (size in `hosts/darkhero/disks.nix`); what survives a reboot is
+listed in `hosts/darkhero/impermanence.nix`.
+
+This document describes darkhero. padawan keeps `/nix`, `/home` and `/persist`
+as btrfs subvolumes inside one LUKS2 volume; its layout and unlock order are
+in the comments of `hosts/padawan/disks.nix`.
 
 ## How encrypted data unlocks at boot
 

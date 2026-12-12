@@ -140,6 +140,10 @@ warning. If a change needs a reboot or a re-login before it can be observed - an
 impermanence entry, a systemd unit, a session variable - say that explicitly
 rather than reporting the work as confirmed.
 
+Done includes docs: the README or doc that describes the changed behaviour is
+updated in the same change, or the summary says none was needed. Docs name the
+file that holds a value rather than copying the value.
+
 ## Do Not Touch
 
 - `flake.lock` by hand - it is produced by `nh os switch -u` / `nix flake update`
