@@ -64,6 +64,17 @@
     # Alt alone does not show the menu bar (F10 still does): Alt is the Cmd
     # key here (xremap, keymap.nix), so tapping or releasing it is common.
     preferences."ui.key.menuAccessKeyFocuses" = false;
+    # Firefox's own manager keeps ordinary logins; the password vault keeps
+    # the critical ones. Locked (preferencesStatus defaults to "locked"),
+    # because the Bitwarden extension otherwise takes this setting over and
+    # switches saving off through the privacy API.
+    preferences."signon.rememberSignons" = true;
+    # Bitwarden in every profile; each profile logs in to its own vault, or
+    # to none.
+    policies.ExtensionSettings."{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+      installation_mode = "force_installed";
+      install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
+    };
   };
 
   environment.systemPackages = with pkgs; [
