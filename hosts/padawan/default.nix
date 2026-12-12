@@ -67,6 +67,20 @@
   # setting belongs on login; it covers tuigreet and the bare TTY.
   security.pam.services.login.fprintAuth = false;
 
+  # Keep the red dot of the lid logo off. The firmware lights it at boot and
+  # possibly on wake, and has no setting for it. thinkpad_acpi creates the LED
+  # during udev coldplug in no fixed order, so a udev rule sets it the moment
+  # the device appears, where a tmpfiles rule could run too early and fail
+  # silently. The EC cannot report the LED state: sysfs always reads 0, so
+  # only a look at the lid verifies this. During sleep the firmware blinks the
+  # dot regardless.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="leds", KERNEL=="tpacpi::lid_logo_dot", ATTR{brightness}="0"
+  '';
+  powerManagement.resumeCommands = ''
+    echo 0 > /sys/class/leds/tpacpi::lid_logo_dot/brightness
+  '';
+
   sops = {
     defaultSopsFile = ../../secrets/secrets.sops.yaml;
     # SSH key bind mount from impermanence happens after neededForUsers secrets run.
