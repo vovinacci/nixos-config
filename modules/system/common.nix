@@ -3,6 +3,12 @@
     experimental-features = [ "nix-command" "flakes" ];
     # root is already trusted by the nixpkgs default; the user is in wheel.
     trusted-users = [ "@wheel" ];
+    # numtide's CI builds every nix-ai-tools package against that flake's own
+    # locked nixpkgs (flake.nix, no follows), so these store paths match ours.
+    # The flake's nixConfig advertises this cache, but a system build ignores
+    # flake nixConfig; without it codex compiles locally for ~40 minutes.
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
   };
 
   # Flake-only system: nixPath and the registry are pinned to the flake's

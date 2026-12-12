@@ -33,6 +33,12 @@ nix flake update nixpkgs
 nh os switch
 ```
 
+The AI coding CLIs (`nix-ai-tools` input) update with `ai-update`. Their builds come
+from numtide's binary cache (`cache.numtide.com`, set in `modules/system/common.nix`).
+A lock that moved to an upstream commit CI has not built yet compiles them locally;
+codex alone takes about 40 minutes. If a switch starts compiling codex, cancel it,
+wait a few hours and update again.
+
 Prefer partial updates when you need a specific fix or package bump but want to keep
 the rest of the system stable. Update all inputs periodically (e.g. monthly) to stay
 current with security patches.
