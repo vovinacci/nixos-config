@@ -13,6 +13,7 @@ flake.nix        - inputs, host definitions, mkSystem helper
 flake.lock       - locked dependency versions
 hosts/           - per-host hardware, boot, and impermanence config
 modules/system/  - NixOS modules (hardware, services, system and user packages)
+pkgs/            - packages not in nixpkgs, called from the module that uses them
 profiles/        - module collections wired together per use-case
 secrets/         - SOPS-encrypted secrets (*.sops.yaml)
 docs/            - operational documentation
