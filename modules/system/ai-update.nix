@@ -32,7 +32,7 @@ let
         # shellcheck disable=SC2016
         nix eval --json ".#nixosConfigurations.$host.pkgs.ai-tools" --apply '
           t: builtins.listToAttrs (map (n: { name = n; value = t.''${n}.version or "?"; })
-            [ "claude-code" "codex" "cursor-agent" "gemini-cli" "antigravity-cli" ])'
+            [ "claude-code" "codex" "gemini-cli" "antigravity-cli" ])'
       }
 
       before=$(versions)

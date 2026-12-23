@@ -13,7 +13,7 @@
     };
 
     # AI coding CLIs release far faster than nixpkgs; this flake tracks them
-    # daily and carries packages nixpkgs lacks (cursor-agent, antigravity-cli).
+    # daily and carries packages nixpkgs lacks (antigravity-cli).
     # Deliberately no nixpkgs `follows`: its packages are built and tested
     # against the nixpkgs revision in its own lock. Following a separately
     # bumped nixpkgs breaks them when a dependency changes underneath (codex

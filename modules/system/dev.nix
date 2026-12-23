@@ -115,7 +115,6 @@
     # upstream releases instead of the 26.05 freeze (see flake.nix)
     ai-tools.claude-code
     ai-tools.codex
-    ai-tools.cursor-agent
     ai-tools.gemini-cli
     # antigravity-cli is Google's agentic coding CLI (`agy`); separate tool
     # from gemini-cli (`gemini`), both still released upstream
