@@ -88,6 +88,7 @@
 
     # terraform
     terraform
+    opentofu
     terraform-docs
     tflint
 
