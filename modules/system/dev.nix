@@ -70,6 +70,7 @@
       pubsub-emulator
     ]))
     ssm-session-manager-plugin
+    wrangler   # Cloudflare Workers, Pages, R2 and tunnels; it has no DNS commands
 
     # kubernetes
     (lib.hiPrio kubectl) # win over kubectl bundled by minikube
