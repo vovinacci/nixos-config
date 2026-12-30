@@ -15,6 +15,7 @@
     teams-for-linux
     vscode
     intellij-idea
+    remmina
     bitwarden-desktop
     bitwarden-cli
   ];
