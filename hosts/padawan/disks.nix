@@ -28,8 +28,9 @@
 # The passphrase given to luksFormat is the recovery key. The YubiKey (FIDO2,
 # with PIN) and TPM2 are enrolled after the first boot, TPM2 only once Secure
 # Boot is on (PCR 7 changes when it is turned on, when keys are enrolled and
-# with every dbx update):
-#   systemd-cryptenroll --fido2-device=auto /dev/disk/by-partlabel/padawan-crypt
+# with every dbx update). Set the key's FIDO2 PIN first (ykman fido access
+# change-pin): a key without one enrolls a slot that opens on touch alone:
+#   systemd-cryptenroll --fido2-device=auto --fido2-with-client-pin=yes /dev/disk/by-partlabel/padawan-crypt
 #   systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-partlabel/padawan-crypt
 #
 # TPM2 needs no PIN: with Secure Boot on (hosts/padawan/default.nix) PCR 7
