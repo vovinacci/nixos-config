@@ -3,6 +3,7 @@ keys:
   - &host_padawan age1avtkt4rxhpuqztx2a424nagqkenzkp8ugzgx7d43ze4srlcsxy6qszdm7c
   - &user_darkhero age18p5x7dlqf285g9jwv0pchvkwqj2ucfkva90r4f7kyz3jfz0xcyeqxem53g
   - &yubikey_vovin age1yubikey1qvwfugppvzvlwvcmcwfr35vru8gh6607pnemjf0rtvjd5y5xlnsezkr6p4x
+  - &yubikey_padawan age1tag1qwqx4q0ynygx0twe37lqt5e933xpujgg2xt5jsmm6xv4xl5nchn6kqh0000
 
 creation_rules:
   - path_regex: secrets/.*\.sops\.yaml$
@@ -12,3 +13,4 @@ creation_rules:
           - *host_padawan
           - *user_darkhero
           - *yubikey_vovin
+          - *yubikey_padawan

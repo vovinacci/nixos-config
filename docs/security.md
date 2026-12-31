@@ -3,20 +3,20 @@
 ## Overview
 
 Secrets are managed with [SOPS](https://github.com/getsops/sops) using
-[age](https://age-encryption.org/) encryption. Three keys can decrypt all secrets:
+[age](https://age-encryption.org/) encryption. Any of these keys can decrypt all secrets:
 
 | Key          | Alias in .sops.yaml     | Location                            | Used when                                              |
 |--------------|-------------------------|-------------------------------------|--------------------------------------------------------|
 | Host age key | `host_darkhero_persist` | `/persist/var/lib/sops-nix/key.txt` | Boot-time secret decryption (automatic, no interaction) |
 | User age key | `user_darkhero`         | `~/.config/sops/age/keys.txt`       | User-level decryption (outside this repo)              |
-| YubiKey      | `yubikey_vovin`         | PIV slot 1 on the YubiKey           | Interactive editing (`sops` CLI)                       |
+| YubiKeys     | `yubikey_*`             | PIV slot 1 on each YubiKey          | Interactive editing (`sops` CLI)                       |
 
-All three keys are stored as age public keys in `.sops.yaml`. Any of the three
+All of them are stored as age public keys in `.sops.yaml`. Any of the
 corresponding private keys can decrypt any file matching `secrets/*.sops.yaml`.
 
 **System secrets** (decrypted by sops-nix at boot) land in `/run/secrets/<name>`.
 User secrets - git identity, local zsh config, SSH keys - are not in this
-repository: they live, SOPS-encrypted to the same three recipients, in the user's
+repository: they live, SOPS-encrypted to the user key and the YubiKeys, in the user's
 dotfiles repository, which restores them itself. Every key rotation below has to
 be repeated there: the same `.sops.yaml` change, then
 `sops updatekeys secrets/*.sops.yaml` in that repository.
@@ -95,13 +95,16 @@ a SOPS secret path.
 The host key and user key remain valid, so re-encryption is possible without the old
 YubiKey.
 
-1. Generate a new PIV age identity on the new YubiKey:
+1. Generate a new PIV age identity on the new YubiKey. `--serial` picks the key
+   when several are plugged in; `--type tag` gives a classic (not post-quantum)
+   recipient, `age1tag1...`:
    ```shell
-   age-plugin-yubikey --generate --slot 1
+   age-plugin-yubikey --generate --serial <serial> --slot 1 --type tag
    ```
    Note the new age public key printed at the end.
 
-2. Update `.sops.yaml` - replace the old `yubikey_vovin` value with the new key.
+2. Update `.sops.yaml` - add the new key as its own `yubikey_<name>`. Remove the
+   old key once the new one is tested, or at once if the old one is lost.
 
 3. Re-encrypt all secret files:
    ```shell
