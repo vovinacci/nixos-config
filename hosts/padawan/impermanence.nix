@@ -8,6 +8,8 @@
       "/var/lib/docker"
       "/var/lib/nixos"
       "/var/lib/bluetooth"
+      # Print queues added with lpadmin or in System Settings.
+      "/var/lib/cups"
       # fwupd metadata cache; without it every boot re-downloads the LVFS index.
       "/var/lib/fwupd"
       # Last selected power profile, restored at boot.
