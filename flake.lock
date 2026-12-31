@@ -167,11 +167,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798655473,
-        "narHash": "sha256-IDx3kVPz47qNLuLYn7K5WkR4rze+1U5I68QDZlp/BoQ=",
+        "lastModified": 1798711159,
+        "narHash": "sha256-mhHMkjFY5zemqBQaomMkEaT4Gg1xAOop4/ZLpFvKas0=",
         "owner": "numtide",
         "repo": "nix-ai-tools",
-        "rev": "fdb39175cc0b18eddf9e5da902c4f0dcfe05693f",
+        "rev": "8d72f8317b87ba0ff335197333dd39fd0b31ab38",
         "type": "github"
       },
       "original": {
